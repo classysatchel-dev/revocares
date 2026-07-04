@@ -1,0 +1,156 @@
+═══════════════════════════════════════════════════════════════
+    QUICK REDEPLOY COMMANDS - LOGO FIX
+═══════════════════════════════════════════════════════════════
+
+🔧 WHAT WAS FIXED:
+   - Updated next.config.mjs (image optimization disabled)
+   - Updated netlify.toml (proper headers)
+   
+   This fixes the logo not displaying on Netlify.
+
+═══════════════════════════════════════════════════════════════
+
+📦 OPTION 1: MANUAL UPLOAD TO NETLIFY (EASIEST)
+───────────────────────────────────────────────────────────────
+
+Step 1: Open Command Prompt / PowerShell
+   cd "c:\Users\Fate Gaming Store\Downloads\OceanStack"
+
+Step 2: Rebuild the project
+   npm run build
+
+Step 3: Create ZIP file
+   - Right-click OceanStack folder
+   - "Send to → Compressed (zipped) folder"
+   - Exclude: node_modules/, .next/
+
+Step 4: Upload to Netlify
+   - Go to: https://app.netlify.com
+   - Your site → Deploys tab
+   - Drag & drop the new ZIP file
+   - Wait 2-3 minutes
+
+Step 5: Verify
+   - Open your site
+   - Logo should now appear!
+   - Hard refresh: Ctrl + F5
+
+═══════════════════════════════════════════════════════════════
+
+📦 OPTION 2: GIT PUSH (IF USING GITHUB/GITLAB)
+───────────────────────────────────────────────────────────────
+
+Open Command Prompt / PowerShell:
+
+cd "c:\Users\Fate Gaming Store\Downloads\OceanStack"
+
+git add next.config.mjs netlify.toml LOGO_FIX.md
+git commit -m "Fix logo display on Netlify"
+git push
+
+Netlify will automatically redeploy (2-3 minutes)
+
+═══════════════════════════════════════════════════════════════
+
+📦 OPTION 3: NETLIFY MANUAL REDEPLOY
+───────────────────────────────────────────────────────────────
+
+If you already pushed changes to Git:
+
+1. Go to: https://app.netlify.com
+2. Your site → Deploys tab
+3. Click "Trigger deploy" button
+4. Select "Deploy site"
+5. Wait 2-3 minutes
+6. Logo should appear!
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFICATION STEPS
+───────────────────────────────────────────────────────────────
+
+After redeploying:
+
+[ ] Open your Netlify site
+[ ] Logo appears in header (top left)
+[ ] Hard refresh: Ctrl + F5
+[ ] Check on mobile view
+[ ] No console errors (F12 → Console)
+
+═══════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+───────────────────────────────────────────────────────────────
+
+Logo STILL not showing?
+
+1. Clear Netlify cache:
+   Netlify dashboard → Site settings → Build & deploy
+   → "Clear cache and retry deploy"
+
+2. Clear browser cache:
+   - Press Ctrl + Shift + Delete
+   - Clear "Cached images and files"
+   - Reload page
+
+3. Try incognito/private mode:
+   - Ctrl + Shift + N (Chrome)
+   - Ctrl + Shift + P (Firefox)
+
+4. Check browser console:
+   - Press F12
+   - Go to Console tab
+   - Look for errors mentioning "logo"
+
+5. Test locally:
+   npm run build
+   npm start
+   Open: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+📞 WHAT'S FIXED
+───────────────────────────────────────────────────────────────
+
+File: next.config.mjs
+   Added: images: { unoptimized: true }
+   
+   This tells Next.js to serve images directly without
+   optimization, which fixes the logo issue on Netlify.
+
+File: netlify.toml
+   Added security headers
+   
+Why favicon worked but logo didn't:
+   - Favicon uses standard HTML <link> tag (works fine)
+   - Logo uses Next.js <Image> component (needs config)
+
+═══════════════════════════════════════════════════════════════
+
+🎉 SUCCESS INDICATOR
+───────────────────────────────────────────────────────────────
+
+When fixed, you should see:
+
+┌─────────────────────────────────────────┐
+│  [REVOCARE LOGO]  Home  Company  ▼      │
+│                   Services  ▼            │
+└─────────────────────────────────────────┘
+
+Instead of:
+
+┌─────────────────────────────────────────┐
+│  [BROKEN IMAGE]  Home  Company  ▼       │
+│                  Services  ▼             │
+└─────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+
+⏱️  ESTIMATED TIME: 5 minutes
+    (2 min rebuild + 3 min Netlify deploy)
+
+═══════════════════════════════════════════════════════════════
+
+See LOGO_FIX.md for detailed explanation and alternatives.
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:onoceanstack.com)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -sL http://localhost:5055/ -o /tmp/home.html)",
+      "Read(//tmp/**)",
+      "Bash(node -e ' *)",
+      "Bash(node build/generate.js)",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
+    ]
+  }
+}

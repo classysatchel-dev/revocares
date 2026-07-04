@@ -1,0 +1,231 @@
+═══════════════════════════════════════════════════════════════
+    OCEANSTACK DEPLOYMENT CHECKLIST
+    Medical Billing Website - Ready for Netlify
+═══════════════════════════════════════════════════════════════
+
+📋 PRE-DEPLOYMENT TASKS
+═══════════════════════════════════════════════════════════════
+
+STEP 1: REPLACE IMAGES (REQUIRED)
+─────────────────────────────────────────────────────────────
+Location: c:\Users\Fate Gaming Store\Downloads\OceanStack\public\images\
+
+Replace these 9 placeholder files with your actual images:
+
+  [ ] analytics-dashboard.jpg     (Image 1 - Analytics dashboard)
+  [ ] medical-heartbeat.jpg       (Image 2 - Medical pulse graphic)
+  [ ] executive-portrait.jpg      (Image 3 - CEO portrait)
+  [ ] abstract-ocean-waves.jpg    (Image 4 - Dark ocean waves)
+  [ ] receptionist.jpg            (Image 5 - Receptionist with headset)
+  [ ] medical-desk.jpg            (Image 6 - Medical desk setup)
+  [ ] doctor-patient.jpg          (Image 7 - Doctor consultation)
+  [ ] abstract-waves-bright.jpg   (Image 8 - Bright teal waves)
+  [ ] office-team.jpg             (Image 9 - Team collaboration)
+
+  ✓ Filenames match EXACTLY
+  ✓ All files are in JPG or WebP format
+  ✓ Images are optimized (under 500KB each recommended)
+
+─────────────────────────────────────────────────────────────
+
+STEP 2: UPDATE COMPANY INFO (OPTIONAL)
+─────────────────────────────────────────────────────────────
+File: lib\data.js (lines 200-206)
+
+  [ ] Company phone number
+  [ ] Company email
+  [ ] Company domain
+  [ ] Company tagline
+
+─────────────────────────────────────────────────────────────
+
+STEP 3: INSTALL DEPENDENCIES
+─────────────────────────────────────────────────────────────
+Command Prompt/PowerShell:
+
+  cd "c:\Users\Fate Gaming Store\Downloads\OceanStack"
+  npm install
+
+  [ ] Dependencies installed successfully
+  [ ] No error messages
+
+─────────────────────────────────────────────────────────────
+
+STEP 4: TEST LOCALLY
+─────────────────────────────────────────────────────────────
+Command:
+  npm run dev
+
+Then open: http://localhost:3000
+
+Check:
+  [ ] Home page loads
+  [ ] Images display correctly (office team & executive)
+  [ ] Navigation works
+  [ ] Services pages load
+  [ ] Specialties pages load
+  [ ] Leadership page shows CEO image
+  [ ] Forms display properly
+  [ ] No console errors
+  [ ] Mobile view works (resize browser)
+
+Stop server: Ctrl+C
+
+─────────────────────────────────────────────────────────────
+
+STEP 5: BUILD FOR PRODUCTION
+─────────────────────────────────────────────────────────────
+Command:
+  npm run build
+
+Check:
+  [ ] Build completes successfully
+  [ ] "Compiled successfully" message appears
+  [ ] No build errors
+
+─────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+📦 NETLIFY DEPLOYMENT
+═══════════════════════════════════════════════════════════════
+
+OPTION A: ZIP & UPLOAD (EASIEST)
+─────────────────────────────────────────────────────────────
+
+Create ZIP:
+  [ ] Right-click OceanStack folder
+  [ ] "Send to → Compressed (zipped) folder"
+  [ ] Verify ZIP file created
+
+  ⚠️ EXCLUDE from ZIP:
+     • node_modules/ folder
+     • .next/ folder
+
+Upload to Netlify:
+  [ ] Go to https://app.netlify.com
+  [ ] Sign up or log in (free account)
+  [ ] Click "Add new site"
+  [ ] Click "Deploy manually"
+  [ ] Drag ZIP file to upload area
+  [ ] Wait for deployment (3-5 minutes)
+
+─────────────────────────────────────────────────────────────
+
+OPTION B: GIT REPOSITORY (FOR ONGOING UPDATES)
+─────────────────────────────────────────────────────────────
+
+Push to GitHub:
+  [ ] git init
+  [ ] git add .
+  [ ] git commit -m "Initial commit"
+  [ ] git remote add origin YOUR_REPO_URL
+  [ ] git push -u origin main
+
+Connect to Netlify:
+  [ ] Go to https://app.netlify.com
+  [ ] Click "Add new site"
+  [ ] Click "Import an existing project"
+  [ ] Select GitHub
+  [ ] Choose your repository
+  [ ] Verify build settings:
+      - Build command: npm run build
+      - Publish directory: .next
+  [ ] Click "Deploy site"
+  [ ] Wait for deployment
+
+─────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+✅ POST-DEPLOYMENT VERIFICATION
+═══════════════════════════════════════════════════════════════
+
+Test Live Site:
+  [ ] Open your Netlify URL (e.g., https://your-site.netlify.app)
+  [ ] Home page loads correctly
+  [ ] All 9 images display properly
+  [ ] Navigation links work
+  [ ] Test all major pages:
+      [ ] Services page
+      [ ] Individual service pages
+      [ ] Specialties page
+      [ ] Leadership team page
+      [ ] About pages
+      [ ] Contact form
+  [ ] Test on mobile device or responsive view
+  [ ] Verify HTTPS is enabled (🔒 in browser)
+  [ ] Check for any console errors (F12)
+
+─────────────────────────────────────────────────────────────
+
+OPTIONAL: CUSTOM DOMAIN
+─────────────────────────────────────────────────────────────
+  [ ] Purchase domain (Namecheap, GoDaddy, etc.)
+  [ ] Go to Netlify → Site settings → Domain management
+  [ ] Click "Add custom domain"
+  [ ] Follow DNS configuration instructions
+  [ ] Wait for DNS propagation (up to 48 hours)
+  [ ] Verify custom domain works
+
+─────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+📊 DEPLOYMENT SUMMARY
+═══════════════════════════════════════════════════════════════
+
+Website Features:
+  ✓ 35+ pages (home, services, specialties, about, etc.)
+  ✓ 9 professional images integrated
+  ✓ Responsive design (mobile, tablet, desktop)
+  ✓ Contact forms
+  ✓ Client testimonials
+  ✓ Leadership team profiles
+  ✓ HIPAA compliance information
+  ✓ SEO optimized
+  ✓ Fast loading (static generation)
+
+Netlify Free Tier Includes:
+  ✓ 100GB bandwidth/month
+  ✓ 300 build minutes/month
+  ✓ Free SSL certificate (HTTPS)
+  ✓ Free subdomain
+  ✓ Automatic deployments (if using Git)
+  ✓ Form handling
+  ✓ Analytics dashboard
+
+─────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+📚 DOCUMENTATION REFERENCE
+═══════════════════════════════════════════════════════════════
+
+Quick Guides:
+  • QUICK_START.md         - 5-step deployment (START HERE!)
+  • DEPLOYMENT_GUIDE.md    - Detailed Netlify instructions
+  • SETUP_IMAGES.md        - Image setup help
+  • IMAGE_MAPPING.md       - Where each image is used
+  • DEPLOYMENT_READY.md    - Complete deployment summary
+  • README.md              - Project overview
+
+Need Help?
+  • Netlify Docs: https://docs.netlify.com
+  • Next.js Docs: https://nextjs.org/docs
+  • Check documentation files above
+
+─────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+🎉 SUCCESS!
+═══════════════════════════════════════════════════════════════
+
+Your Site URL: _________________________________________
+
+Notes:
+_____________________________________________________________
+_____________________________________________________________
+_____________________________________________________________
+
+Deployment Date: ________________  Time: ________________
+
+═══════════════════════════════════════════════════════════════
+                        GOOD LUCK! 🚀
+═══════════════════════════════════════════════════════════════
